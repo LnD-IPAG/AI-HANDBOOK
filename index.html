@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Handbook IPAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="sb-title">AI HANDBOOK<small>TRA CỨU &middot; TỰ HỌC</small></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/></svg><span class="nav-label">Trang chủ</span></button>
+      <div class="nav-group-hd">Bắt đầu</div>
+      <button class="nav-item" data-view="mindset"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span class="nav-label">Mindset AI cốt lõi</span></button>
+      <div class="nav-group-hd">Học &amp; làm</div>
+      <button class="nav-item" data-view="foundation"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg><span class="nav-label">Nền tảng vận hành</span></button>
+      <button class="nav-item" data-view="template"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Kho Template</span></button>
+      <button class="nav-item" data-view="workflow"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h11"/><path d="M4 7l3-3M4 7l3 3"/><path d="M20 17H9"/><path d="M20 17l-3-3M20 17l-3 3"/></svg><span class="nav-label">Workflow</span></button>
+      <div class="nav-group-hd">Tham chiếu</div>
+      <button class="nav-item" data-view="security"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><span class="nav-label">Bảo mật dữ liệu</span></button>
+      <button class="nav-item" data-view="cases"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span class="nav-label">Case study IPAG</span></button>
+      <button class="nav-item" data-view="resources"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M10 9l5 3-5 3V9Z"/></svg><span class="nav-label">Tài nguyên</span></button>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="burger" id="burger" title="Ẩn/hiện menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="tb-sep"></div>
+      <div class="tb-title" id="tbTitle">Trang chủ</div>
+      <div class="tb-search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input type="text" placeholder="Tra nhanh skill, prompt, workflow…"></div>
+      <div class="tb-sep"></div>
+      <div class="tb-logo"><img src="assets/img/logo-ipagroup.png" alt="IPA Group"></div>
+    </div>
+
+    <div class="content">
+
+      <!-- ============ HOME: BẢN ĐỒ TỔNG QUAN ============ -->
+      <section class="view active" id="v-home">
+        <div class="hero">
+          <svg class="hero-mesh" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#5B7A8E" stroke-width="1" fill="none" opacity="0.5"><path d="M300 40 L180 70 L220 130 L300 110"/><path d="M300 90 L200 100 L180 70"/><path d="M220 130 L300 160"/><path d="M180 70 L150 160"/><path d="M220 130 L150 160"/></g>
+            <g fill="#E46C0A"><circle cx="180" cy="70" r="3.5"/><circle cx="220" cy="130" r="3.5"/></g>
+            <g fill="#5B7A8E"><circle cx="200" cy="100" r="2.5"/><circle cx="150" cy="160" r="2.5"/><circle cx="300" cy="110" r="2.5"/></g>
+          </svg>
+          <div class="hero-in">
+            <div class="eyebrow">IPA Group &middot; AI Enablement</div>
+            <h1>AI HANDBOOK<br>CỦA <b>NGƯỜI IPA</b></h1>
+            <p>Cẩm nang tự tra cứu để dùng AI vào công việc thật. Không phải khoá học — mà là chỗ bạn ghé lấy đúng thứ cần: một mindset, một skill, một workflow mẫu.</p>
+            <span class="pill"><span class="dot"></span>Tự học &middot; tra nhanh &middot; áp dụng ngay</span>
+          </div>
+        </div>
+
+        <div class="map-hd">Mạch học — các phần nối với nhau thế nào</div>
+        <div class="map">
+          <button class="map-node start" data-view="mindset">
+            <div class="mn-ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></div>
+            <div><div class="mn-step">Bắt đầu · Điểm tựa</div><div class="mn-title">Mindset AI cốt lõi</div><div class="mn-desc">Nền tư duy — biết khi nào nên / không nên dùng AI, trước khi bắt tay làm.</div></div>
+          </button>
+
+          <div class="map-edge"><span class="lbl">có tư duy rồi &rarr; mới tới cách làm</span><span class="line"></span></div>
+
+          <div class="map-loop">
+            <div class="map-loop-hd">Vòng vận hành — 3 phần nối tiếp nhau</div>
+            <button class="map-node" data-view="foundation">
+              <div class="mn-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></div>
+              <div><div class="mn-step">Module 1</div><div class="mn-title">Nền tảng vận hành</div><div class="mn-desc">Cài 4 lớp ngữ cảnh để AI hiểu bạn &amp; chủ đề, không lẫn lộn.</div></div>
+            </button>
+            <div class="map-edge"><span class="lbl">AI đã có nền &rarr; lấy công cụ ra dùng</span><span class="line"></span></div>
+            <button class="map-node" data-view="template">
+              <div class="mn-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+              <div><div class="mn-step">Module 2</div><div class="mn-title">Kho Template</div><div class="mn-desc">Skill / instruction / prompt / brand đóng sẵn — lấy về dùng ngay.</div></div>
+            </button>
+            <div class="map-edge"><span class="lbl">ghép các skill lại &rarr; thành luồng việc</span><span class="line"></span></div>
+            <button class="map-node" data-view="workflow">
+              <div class="mn-ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h11"/><path d="M4 7l3-3M4 7l3 3"/><path d="M20 17H9"/><path d="M20 17l-3-3M20 17l-3 3"/></svg></div>
+              <div><div class="mn-step">Module 3</div><div class="mn-title">Workflow</div><div class="mn-desc">Ghép skill thành luồng liền mạch: output khâu này là input khâu kia.</div></div>
+            </button>
+          </div>
+
+          <div class="map-support">
+            <button class="map-rail" data-view="security"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Bảo mật</b> — nguyên tắc xuyên suốt mọi khâu</span></button>
+            <button class="map-rail" data-view="resources"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M10 9l5 3-5 3V9Z"/></svg><span><b>Case study &amp; Tài nguyên</b> — ví dụ thật, video hỗ trợ</span></button>
+          </div>
+
+          <div class="map-usehint">Bấm vào bất kỳ ô nào để đi tới phần đó — hoặc dùng menu bên trái.</div>
+        </div>
+      </section>
+
+      <!-- ============ MINDSET ============ -->
+      <section class="view" id="v-mindset">
+        <div class="crumb">Bắt đầu &middot; T0</div>
+        <div class="page-intro"><h2>Mindset AI cốt lõi</h2><p class="lede">Đọc phần này <b>trước</b> mọi thứ khác. Nó không dạy bấm nút — nó dạy cách nghĩ đúng về AI, để những phần sau bạn dùng đúng chỗ và không gây rủi ro.</p></div>
+        <div class="block">
+          <h3><span class="n">1</span> AI thực chất là gì</h3>
+          <p>Hãy hình dung AI như một <span class="o">trợ lý cực nhanh, đọc nhiều, viết khoẻ — nhưng đôi khi tự tin nói sai mà mặt không đổi sắc</span>. Nó không "biết" như bạn biết; nó đoán câu chữ hợp lý tiếp theo dựa trên những gì đã học. Hiểu điều này thì bạn sẽ biết vì sao phải luôn kiểm lại.</p>
+          <div class="quote"><span>AI không thay bạn <b>nghĩ</b> — nó giúp bạn nghĩ <b>nhanh hơn</b> và <b>nhiều hướng hơn</b>. Việc phán xét đúng/sai vẫn là của bạn.</span></div>
+        </div>
+        <div class="block">
+          <h3><span class="n">2</span> Việc nào giao AI — việc nào giữ lại</h3>
+          <div class="two">
+            <div class="mini good"><h4><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>AI làm tốt</h4><ul><li>Soạn nháp đầu tiên (email, đề cương, outline khoá học)</li><li>Tóm tắt, sắp xếp ý từ tài liệu dài</li><li>Đổi văn phong, dịch, viết lại cho gọn</li><li>Gợi ý nhiều phương án để bạn chọn</li><li>Bóc tách, phân loại một mớ thông tin lộn xộn</li></ul></div>
+            <div class="mini bad"><h4><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>AI dễ sai / không nên giao</h4><ul><li>Số liệu, ngày tháng, trích dẫn chính xác (nó hay bịa)</li><li>Việc cần dữ liệu nội bộ mà nó không có</li><li>Quyết định thay bạn (đánh giá người, kỷ luật…)</li><li>Thông tin mới nhất (tuỳ tool, có thể đã cũ)</li></ul></div>
+          </div>
+        </div>
+        <div class="block">
+          <h3><span class="n">3</span> Khi nào KHÔNG nên dùng AI</h3>
+          <ul><li><span class="o">Khi cần con số/sự kiện chính xác</span> mà bạn không có cách kiểm chứng lại.</li><li><span class="o">Khi phải đưa dữ liệu nhạy cảm</span> — thông tin khách hàng, nhân sự — lên AI công cộng. (Xem mục Bảo mật.)</li><li><span class="o">Khi quyết định thuộc thẩm quyền con người</span> — đánh giá một người, một chính sách.</li><li><span class="o">Khi chính bạn chưa biết mình muốn gì</span> — AI sẽ khuếch đại sự mơ hồ, cho ra thứ nghe hay mà rỗng.</li></ul>
+        </div>
+        <div class="block">
+          <h3><span class="n">4</span> Ba nguyên tắc dùng AI có trách nhiệm</h3>
+          <ul><li><b>Kiểm chứng.</b> AI bịa rất trôi chảy — luôn soi lại số liệu và nguồn trước khi dùng.</li><li><b>Bảo mật.</b> Không đẩy dữ liệu mật lên AI công cộng. Chưa chắc thì hỏi trước khi dán.</li><li><b>Bạn chịu trách nhiệm cuối.</b> AI là trợ lý; chữ ký, và hậu quả, là của bạn.</li></ul>
+        </div>
+      </section>
+
+      <!-- ============ FOUNDATION (render bằng JS) ============ -->
+      <section class="view" id="v-foundation">
+        <div class="crumb">Học &amp; làm &middot; Module 1</div>
+        <div class="page-intro"><h2>Nền tảng vận hành AI</h2><p class="lede" id="foundation-intro"></p></div>
+        <div class="layer-grid" id="foundation-grid"></div>
+        <div class="wf-note" id="foundation-note"></div>
+      </section>
+
+      <!-- ============ TEMPLATE (render bằng JS) ============ -->
+      <section class="view" id="v-template">
+        <div class="crumb">Học &amp; làm &middot; Module 2</div>
+        <div class="page-intro"><h2>Kho Template</h2><p class="lede" id="template-intro"></p></div>
+        <div id="template-cats"></div>
+        <div class="tpl-note" id="template-note"></div>
+      </section>
+
+      <!-- ============ WORKFLOW (render bằng JS) ============ -->
+      <section class="view" id="v-workflow">
+        <div class="crumb">Học &amp; làm &middot; Module 3</div>
+        <div class="page-intro"><h2>Workflow</h2><p class="lede" id="workflow-intro"></p></div>
+        <div class="wf-switch" id="wf-switch"></div>
+        <div id="wf-box"></div>
+      </section>
+
+      <!-- ============ SECURITY ============ -->
+      <section class="view" id="v-security">
+        <div class="crumb">Tham chiếu &middot; Bắt buộc</div>
+        <div class="page-intro"><h2>Bảo mật dữ liệu</h2></div>
+        <div class="secnote"><b>&#9888; Bản nháp — chưa được duyệt để publish.</b> Hiện mới có một nguyên tắc được xác nhận: <b>không đưa dữ liệu khách hàng lên AI công cộng</b>. Các nhóm dữ liệu khác (nhân sự, tài chính, tài liệu mật) cần người có thẩm quyền duyệt trước khi đưa vào Handbook.<div class="badge-wait">CHỜ DUYỆT</div></div>
+        <div class="stub"><div class="big"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg></div>Checklist "dữ liệu nào không được đưa lên AI" sẽ soạn sau khi bạn confirm chính sách IPAG.</div>
+      </section>
+
+      <!-- ============ CASES ============ -->
+      <section class="view" id="v-cases">
+        <div class="crumb">Tham chiếu &middot; Ví dụ thật</div>
+        <div class="page-intro"><h2>Case study IPAG</h2></div>
+        <div class="stub"><div class="big"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>Chưa có nội dung. Case có dữ liệu nhạy cảm (tên người, số liệu) sẽ hỏi bạn trước khi đưa vào.</div>
+      </section>
+
+      <!-- ============ RESOURCES (render bằng JS) ============ -->
+      <section class="view" id="v-resources">
+        <div class="crumb">Tham chiếu &middot; Video</div>
+        <div class="page-intro"><h2>Tài nguyên</h2><p class="lede" id="resources-intro"></p></div>
+        <div id="resources-list"></div>
+        <div class="wf-note" id="resources-note"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-hd"><h4 id="modalTitle"></h4><button class="mclose" title="Đóng">&times;</button></div>
+    <div class="modal-body"><pre id="modalPre"></pre></div>
+    <div class="modal-foot"><button class="btn btn-primary" id="modalCopy" data-copy="">&#9106; Chép</button><button class="btn btn-ghost mclose">Đóng</button></div>
+  </div>
+</div>
+<script src="content/content.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
