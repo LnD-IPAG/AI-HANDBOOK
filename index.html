@@ -27,7 +27,7 @@
       <button class="nav-item" data-view="workflow"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h11"/><path d="M4 7l3-3M4 7l3 3"/><path d="M20 17H9"/><path d="M20 17l-3-3M20 17l-3 3"/></svg><span class="nav-label">Workflow</span></button>
       <div class="nav-group-hd">Tham chiếu</div>
       <button class="nav-item" data-view="security"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><span class="nav-label">Bảo mật dữ liệu</span></button>
-      <button class="nav-item" data-view="cases"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span class="nav-label">Case study IPAG</span></button>
+      <button class="nav-item" data-view="aiclinic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span class="nav-label">AI Clinic</span></button>
       <button class="nav-item" data-view="resources"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M10 9l5 3-5 3V9Z"/></svg><span class="nav-label">Tài nguyên</span></button>
     </nav>
   </aside>
@@ -37,7 +37,7 @@
       <button class="burger" id="burger" title="Ẩn/hiện menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="tb-sep"></div>
       <div class="tb-title" id="tbTitle">Trang chủ</div>
-      <div class="tb-search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input type="text" placeholder="Tra nhanh skill, prompt, workflow…"></div>
+      <div class="tb-search" id="tbSearch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input type="text" placeholder="Tìm skill, instruction, prompt…"></div>
       <div class="tb-sep"></div>
       <div class="tb-logo"><img src="assets/img/logo-ipagroup.png" alt="IPA Group"></div>
     </div>
@@ -89,7 +89,7 @@
 
           <div class="map-support">
             <button class="map-rail" data-view="security"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Bảo mật</b> — nguyên tắc xuyên suốt mọi khâu</span></button>
-            <button class="map-rail" data-view="resources"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M10 9l5 3-5 3V9Z"/></svg><span><b>Case study &amp; Tài nguyên</b> — ví dụ thật, video hỗ trợ</span></button>
+            <button class="map-rail" data-view="aiclinic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span><b>AI Clinic &amp; Tài nguyên</b> — tự cải thiện &amp; video hỗ trợ</span></button>
           </div>
 
           <div class="map-usehint">Bấm vào bất kỳ ô nào để đi tới phần đó — hoặc dùng menu bên trái.</div>
@@ -150,15 +150,33 @@
       <section class="view" id="v-security">
         <div class="crumb">Tham chiếu &middot; Bắt buộc</div>
         <div class="page-intro"><h2>Bảo mật dữ liệu</h2></div>
-        <div class="secnote"><b>&#9888; Bản nháp — chưa được duyệt để publish.</b> Hiện mới có một nguyên tắc được xác nhận: <b>không đưa dữ liệu khách hàng lên AI công cộng</b>. Các nhóm dữ liệu khác (nhân sự, tài chính, tài liệu mật) cần người có thẩm quyền duyệt trước khi đưa vào Handbook.<div class="badge-wait">CHỜ DUYỆT</div></div>
+        <div class="secnote"><b>&#9888; Bản nháp — chưa được duyệt để publish.</b> Hiện mới có một nguyên tắc được xác nhận: <b>không đưa dữ liệu khách hàng lên AI công cộng</b>. Các nhóm dữ liệu khác (nhân sự, tài chính, tài liệu mật) cần người có thẩm quyền duyệt trước khi đưa vào AI Handbook.<div class="badge-wait">CHỜ DUYỆT</div></div>
         <div class="stub"><div class="big"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg></div>Checklist "dữ liệu nào không được đưa lên AI" sẽ soạn sau khi bạn confirm chính sách IPAG.</div>
       </section>
 
-      <!-- ============ CASES ============ -->
-      <section class="view" id="v-cases">
-        <div class="crumb">Tham chiếu &middot; Ví dụ thật</div>
-        <div class="page-intro"><h2>Case study IPAG</h2></div>
-        <div class="stub"><div class="big"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>Chưa có nội dung. Case có dữ liệu nhạy cảm (tên người, số liệu) sẽ hỏi bạn trước khi đưa vào.</div>
+      <!-- ============ AI CLINIC ============ -->
+      <section class="view" id="v-aiclinic">
+        <div class="crumb">Tham chiếu &middot; Tự cải thiện</div>
+        <div class="page-intro"><h2>AI Clinic</h2><p class="lede">Bộ hướng dẫn <b>tự kiểm tra — đánh giá — cải tiến</b> cách bạn làm việc với AI. Mục tiêu: mỗi lần "khám" giúp bạn thấy điểm mạnh và điểm nghẽn thật trong cách mình dùng AI, rồi cải thiện kết quả dần theo thời gian.</p></div>
+
+        <div class="block">
+          <h3>Vì sao nên khám trước</h3>
+          <p><span class="o">Khám trước, xây sau.</span> Trước khi lên các tính năng AI nâng cao (Project, skill, tự động hoá), hãy soi lại cách mình đang dùng AI — để không mang lỗ hổng cũ nhân lên ở quy mô lớn hơn. AI Clinic đọc chính <b>lịch sử chat thật</b> của bạn làm bằng chứng, không chấm điểm cảm tính.</p>
+        </div>
+
+        <div class="block"><h3><span class="n">1</span> Chuẩn bị</h3><p>Tạo <b>một Project riêng</b> cho lần khám (đừng dùng chung Project đang có nhiều tài liệu khác — dữ liệu lẫn vào làm sai kết quả). Tải <b>skill AI Clinic</b> bên dưới lên Project.</p></div>
+        <div class="block"><h3><span class="n">2</span> Chuẩn bị dữ liệu thoại</h3><p>Ưu tiên <b>dữ liệu gốc/toàn văn</b> (export lịch sử chat, hoặc copy nguyên văn) — <b>không dùng bản tóm tắt</b>, vì việc khám cần đọc sâu từng câu chữ. Không đưa hết được thì chọn 3 đoạn: <b>gần nhất</b> &middot; <b>phức tạp/nhiều quyết định nhất</b> &middot; <b>một đoạn ngẫu nhiên khác chủ đề</b> — tránh chỉ chọn đoạn mình làm tốt.</p></div>
+        <div class="block"><h3><span class="n">3</span> Gõ lệnh bắt đầu khám</h3><p>Dán câu lệnh: <i>"Bạn hãy đọc dữ liệu trong KB (đã tải lên Project) và thực hiện khám AI Clinic cho dữ liệu thoại này!"</i> AI sẽ chào, giải thích ngắn vì sao nên khám, rồi hỏi vài điều để hiểu bối cảnh.</p></div>
+        <div class="block"><h3><span class="n">4</span> Trả lời các lượt hỏi thêm</h3><p>Trả lời ngắn gọn là đủ. Nếu có <b>bản JD chính thức</b>, đính kèm luôn — giúp so sánh công việc trên giấy với công việc thực tế.</p></div>
+
+        <div class="wf-note"><b>Đọc báo cáo:</b> lượt đầu là khám tổng quan — nhận diện điểm bất thường, chưa phải phân tích tận gốc. Hãy chủ động <b>hỏi khám sâu thêm</b> ở khía cạnh bạn muốn hiểu rõ bản chất &amp; giải pháp — đây là phần bình thường, được khuyến khích, không phải dấu hiệu báo cáo chưa đạt.</div>
+
+        <div class="block"><h3>Lấy bộ AI Clinic</h3>
+          <div class="tpl-actions">
+            <a class="btn btn-primary" href="assets/ai-clinic/ai-clinic-v7.skill" download><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Tải skill AI Clinic (.skill)</a>
+            <a class="btn btn-ghost" href="assets/ai-clinic/huong-dan-nhanh-tu-kham.docx" download><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Hướng dẫn nhanh (.docx)</a>
+          </div>
+        </div>
       </section>
 
       <!-- ============ RESOURCES (render bằng JS) ============ -->

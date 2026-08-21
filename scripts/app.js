@@ -110,14 +110,40 @@
   }
 
   /* ---------- ROUTER ---------- */
-  var titles = {home:'Trang chủ',mindset:'Mindset AI cốt lõi',foundation:'Nền tảng vận hành',template:'Kho Template',workflow:'Workflow',security:'Bảo mật dữ liệu',cases:'Case study IPAG',resources:'Tài nguyên'};
+  var titles = {home:'Trang chủ',mindset:'Mindset AI cốt lõi',foundation:'Nền tảng vận hành',template:'Kho Template',workflow:'Workflow',security:'Bảo mật dữ liệu',aiclinic:'AI Clinic',resources:'Tài nguyên'};
   function go(v){
     document.querySelectorAll('.view').forEach(function(s){s.classList.remove('active');});
     var el = document.getElementById('v-'+v); if(el) el.classList.add('active');
     document.querySelectorAll('.nav-item').forEach(function(i){ i.classList.toggle('active', i.getAttribute('data-view')===v); });
     var t = document.getElementById('tbTitle'); if(t) t.textContent = titles[v]||'';
+    var srch = document.getElementById('tbSearch');
+    if(srch){
+      var inp = srch.querySelector('input');
+      if(v==='template'){ srch.style.display=''; if(inp) inp.value=''; renderTemplate(); }
+      else { srch.style.display='none'; if(inp) inp.value=''; }
+    }
     if(window.innerWidth<=720) document.getElementById('app').classList.remove('mobile-open');
     window.scrollTo(0,0);
+  }
+
+  /* ---------- SEARCH (chỉ trong Kho Template) ---------- */
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); }
+  function applyFilter(q){
+    if(!q){ renderTemplate(); return; }
+    document.querySelectorAll('#template-cats .tpl-cat').forEach(function(cat){
+      var any=false;
+      cat.querySelectorAll('.tpl-item').forEach(function(it){
+        var txt=norm(it.querySelector('h4').textContent+' '+it.querySelector('.code').textContent);
+        var m=txt.indexOf(q)>-1; it.style.display=m?'':'none'; if(m) any=true;
+      });
+      cat.style.display=any?'':'none';
+      cat.classList.toggle('open', any);
+    });
+  }
+  function setupSearch(){
+    var srch=document.getElementById('tbSearch'); if(!srch) return;
+    var inp=srch.querySelector('input'); if(!inp) return;
+    inp.addEventListener('input', function(){ applyFilter(norm(this.value.trim())); });
   }
 
   /* ---------- MENU TOGGLE ---------- */
@@ -177,7 +203,7 @@
 
   document.addEventListener('DOMContentLoaded', function(){
     renderFoundation(); renderTemplate(); renderWorkflow(); renderResources();
-    setupMenu(); setupInteractions();
+    setupMenu(); setupInteractions(); setupSearch();
     go('home');
   });
 })();
